@@ -1,0 +1,57 @@
+{
+  "name": "mist-ui-next",
+  "version": "1.0.0",
+  "private": false,
+  "license": "MIT",
+  "author": "Mist Xu",
+  "main": "./lib/mist-ui.umd.js",
+  "module": "./lib/mist-ui.es.js",
+  "style": "./lib/theme-chalk/index.css",
+  "files": [
+    "lib",
+    "modules/mist-ui/"
+  ],
+  "scripts": {
+    "dev": "vite --mode development",
+    "build": "vite build",
+    "build:comp": "vite build --config ./vite.component.config.js",
+    "build:utils": "vite build -c ./vite.utils.config.js",
+    "build:theme": "gulp build --gulpfile modules/mist-ui/theme-chalk/gulpfile.js && cp-cli modules/mist-ui/theme-chalk/lib lib/theme-chalk",
+    "build:test": "vite build && vite build --config ./vite.component.config.js",
+    "docs:dev": "vuepress dev docs",
+    "docs:build": "vuepress build docs",
+    "build:dist": "pnpm run build && pnpm run build:comp && pnpm run build:utils && pnpm run build:theme"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitee.com/mists/mist-ui-next.git"
+  },
+  "peerDependencies": {
+    "vue": "^2"
+  },
+  "dependencies": {
+    "core-js": "^3.6.5",
+    "vue": "^2"
+  },
+  "devDependencies": {
+    "@babel/cli": "^7.17.0",
+    "@babel/core": "^7.17.2",
+    "@babel/plugin-transform-runtime": "^7.17.0",
+    "@babel/polyfill": "^7.12.1",
+    "@babel/preset-env": "^7.16.11",
+    "@babel/runtime-corejs3": "^7.28.4",
+    "@vitejs/plugin-vue2": "2.3.1",
+    "babel-plugin-module-resolver": "^4.1.0",
+    "cp-cli": "^2.0.0",
+    "cross-env": "^7.0.3",
+    "gulp": "^4.0.2",
+    "sass": "^1.26.5",
+    "sass-loader": "^8.0.2",
+    "tslib": "^2.8.1",
+    "vite": "5",
+    "vue-router": "^3.5.3",
+    "vue-template-compiler": "^2.7.1",
+    "vuepress": "^1.8.2",
+    "vuepress-plugin-demo-container": "^0.2.0"
+  }
+}
