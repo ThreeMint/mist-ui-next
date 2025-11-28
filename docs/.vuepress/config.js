@@ -11,7 +11,8 @@ module.exports = {
   ],
   title: 'Mist UI',
   description: 'Mist UI 组件库使用文档',
-  base: '/mist-ui/',
+  base: '/mist-ui-next/',
+  dest: path.resolve(__dirname, '../../docs-file'),
   themeConfig: {
     search: false,
     nav: [{
